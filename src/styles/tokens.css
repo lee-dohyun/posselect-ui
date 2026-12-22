@@ -52,11 +52,13 @@
   --color-accent-2-800: #2e3944;
   --color-accent-2-900: #171d22;
 
-  --color-success: #6f9b7e;
+  /* gateway#421: success/warning/danger 는 글자색으로 쓰인다. bg·surface·각 *-bg 위에서 모두
+     4.5:1(WCAG AA) 이상이 되도록 어둡게 맞췄다 - 밝히려면 대비를 다시 잴 것. */
+  --color-success: #426f53;
   --color-success-bg: #e9f1ec;
-  --color-warning: #c9a35f;
+  --color-warning: #7f5f22;
   --color-warning-bg: #f6efe0;
-  --color-danger: #b06a63;
+  --color-danger: #954a42;
   --color-danger-bg: #f5e8e6;
 
   /* Highlight (coral/vermilion) — posselect-only extension, not in Industry base.
@@ -149,9 +151,10 @@ img { display: block; max-width: 100%; }
 figure { margin: 0; }
 figcaption {
   font-size: 11px; margin-top: var(--space-1);
-  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
 }
-.text-muted { color: color-mix(in srgb, var(--color-text) 55%, transparent); }
+/* 흐린 글자는 70% 아래로 내리지 않는다 - 65% 부터 WCAG AA(4.5:1) 경계다(gateway#421). */
+.text-muted { color: color-mix(in srgb, var(--color-text) 70%, transparent); }
 :focus { outline: none; }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 ::selection { background: color-mix(in srgb, var(--color-accent) 30%, transparent); }
@@ -189,7 +192,7 @@ figcaption {
   color: color-mix(in srgb, var(--color-text) 70%, transparent);
 }
 .field > label.required::after { content: " *"; color: var(--color-danger); }
-.field-help { font-size: 11px; margin-top: 4px; color: color-mix(in srgb, var(--color-text) 50%, transparent); }
+.field-help { font-size: 11px; margin-top: 4px; color: color-mix(in srgb, var(--color-text) 70%, transparent); }
 .field-error-text { font-size: 11px; margin-top: 4px; color: var(--color-danger); }
 .input {
   width: 100%; min-height: 36px; padding: 6px 10px; font: inherit;
@@ -241,7 +244,7 @@ textarea.input { min-height: 90px; resize: vertical; }
 .card-body { margin: 0; font-size: 13px; opacity: 0.8; flex: 1; }
 .card-meta {
   display: flex; align-items: center; gap: 6px; font-size: 11px;
-  color: color-mix(in srgb, var(--color-text) 50%, transparent);
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
 }
 .elev-sm { box-shadow: var(--shadow-sm); }
 .elev-md { box-shadow: var(--shadow-md); }
@@ -291,7 +294,7 @@ textarea.input { min-height: 90px; resize: vertical; }
 }
 .product-card-price-row-top {
   display: flex; align-items: center; gap: 6px; font-size: 12px;
-  color: color-mix(in srgb, var(--color-text) 50%, transparent);
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
 }
 .product-card-strikethrough {
   text-decoration: line-through;
@@ -304,7 +307,7 @@ textarea.input { min-height: 90px; resize: vertical; }
 }
 .product-card-meta {
   display: flex; align-items: center; gap: 6px; font-size: 11px;
-  color: color-mix(in srgb, var(--color-text) 60%, transparent);
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
   margin-top: auto;
 }
 .product-card-star {
@@ -340,7 +343,7 @@ textarea.input { min-height: 90px; resize: vertical; }
 .table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .table th {
   text-align: left; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
-  color: color-mix(in srgb, var(--color-text) 60%, transparent);
+  color: color-mix(in srgb, var(--color-text) 70%, transparent);
   padding: var(--space-2); border-bottom: 1px solid var(--color-divider);
 }
 .table td {
@@ -414,9 +417,9 @@ textarea.input { min-height: 90px; resize: vertical; }
 .timeline-dot-done, .timeline-dot-active { border-color: var(--color-accent); background: var(--color-accent); }
 .timeline-line { width: 1px; flex: 1; min-height: 36px; background: var(--color-divider); }
 .timeline-body { padding-bottom: 28px; }
-.timeline-label { font-size: 14px; font-weight: 600; color: color-mix(in srgb, var(--color-text) 55%, transparent); }
+.timeline-label { font-size: 14px; font-weight: 600; color: color-mix(in srgb, var(--color-text) 70%, transparent); }
 .timeline-label-done, .timeline-label-active { color: var(--color-text); }
-.timeline-time { font-size: 12px; opacity: 0.6; margin-top: 2px; }
+.timeline-time { font-size: 12px; opacity: 0.7; margin-top: 2px; }
 
 /* — gallery — */
 .gallery-main { height: 280px; margin-bottom: 12px; }

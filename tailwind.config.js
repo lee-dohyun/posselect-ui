@@ -51,9 +51,9 @@ module.exports = {
           800: '#424244',
           900: '#2b2b2d',
         },
-        success: { DEFAULT: '#6f9b7e', bg: '#e9f1ec' },
-        warning: { DEFAULT: '#c9a35f', bg: '#f6efe0' },
-        danger: { DEFAULT: '#b06a63', bg: '#f5e8e6' },
+        success: { DEFAULT: '#426f53', bg: '#e9f1ec' },
+        warning: { DEFAULT: '#7f5f22', bg: '#f6efe0' },
+        danger: { DEFAULT: '#954a42', bg: '#f5e8e6' },
         // posselect-only — discount/coupon badges & logo accent, never buttons/nav.
         highlight: {
           DEFAULT: '#d1553c',
