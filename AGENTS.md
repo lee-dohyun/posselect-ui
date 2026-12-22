@@ -124,7 +124,7 @@ docker build -t posselect-ui . && docker run -p 8080:80 posselect-ui
 
 ---
 
-<!-- canon:begin sha=04c41639a2c4 src=~/msa/AGENTS.md -->
+<!-- canon:begin sha=67c5399c6a91 src=~/msa/AGENTS.md -->
 ## 공통 캐논 (모든 AI 도구 공통)
 
 > **공통 캐논 (자동 주입 — 손으로 고치지 말 것).** 원본은 `~/msa/AGENTS.md`이고 이 블록은
@@ -162,6 +162,9 @@ docker build -t posselect-ui . && docker run -p 8080:80 posselect-ui
 - **위 "트랜잭션 / 정합성" 절의 예외가 여기도 그대로 적용된다** — 트랜잭션 전파·멱등성 변경은 단위 테스트로 검증이 성립하지 않으므로 실제 DB 상태 실측으로 검증한다.
 - **커버리지는 리포트만 하고 게이트로 쓰지 않는다(2026-08-21 결정).** 대부분 저장소가 0%에서 시작해 즉시 임계값을 걸면 모든 PR이 막힌다 — CI가 커버리지를 아티팩트로 남기고, 수치가 쌓이면 추후 임계값 도입을 재검토한다.
 - 기존 테스트가 있는 저장소는 `verify.sh`(§5-1)가 이미 push 전 실행을 강제한다 — 새 테스트를 추가하는 순간부터 자동으로 강제 대상이 된다. 단 이 강제는 **로컬 훅(push 하는 쪽)에서만** 걸린다 — CI 는 `verify.sh` 를 부르지 않는다(아래 §5-1).
+- **검증에는 상한이 있다(gateway#409).** 작업 중에는 바꾼 부분의 테스트만 돌린다. 전체 테스트는 push 때 `verify.sh` 가 한 번 돌리므로 그 전에 따로 돌리지 않는다. push 하지 않고 끝나는 작업이면 마지막에 전체를 한 번 돌린다.
+  - 이미 통과한 테스트의 재실행, 벤치마크, 신·구 비교는 요청받았을 때만 한다.
+  - 예외 — 필요한 만큼 검증한다: DB 마이그레이션, 트랜잭션·멱등성, 인가, 의존성·베이스 이미지 상향(`compare-images.sh` 대조 포함), 재현이 어려운 버그. 배포 후 동작 확인(§4)도 이 상한과 무관하게 한다.
 - 근거: architecture#14(장기 개선, TDD 도입), posselect-shell#26(Testcontainers 통합 테스트 표준, posselect #211 readOnly 전파 롤백 사례에서 도출).
 
 ### 보안 / 인가
@@ -354,8 +357,9 @@ Claude Code 는 SessionStart 훅이 자동 실행한다(로컬 모드). **훅이
 ~/msa/scripts/next-task.sh --claim    # 1순위를 바로 클레임
 ```
 
-우선순위: **① 내 도구 라벨 → ② 라벨 없음 → ③ 다른 도구 라벨**.
+우선순위: **① 내 도구 라벨 → ② 라벨 없음 → ③ 다른 도구 라벨** (같은 풀 안에서는 **오픈 준비 현황판 미체크 항목(본문 절 순서 P0→P1→P2) → 일반 이슈 → `long-term` 장기과제** 순, 현황판 조회 실패 시 경고 후 기존 정렬로 폴백 — gateway#362).
 
+- **`status: Blocked` 라벨 이슈는 후보에서 제외**하고 출력 끝에 `Blocked N건 제외`를 알린다(`claim.sh` 는 막지 않으므로 결정 후 직접 착수 가능 — gateway#338).
 - **③은 ①·②가 모두 비었을 때만 나온다(즉시 폴백).** 사용자 결정 사항이다: 안티그래비티 태그가 붙어 있어도
   남은 게 그것뿐이면 다른 도구가 진행한다. **라벨은 우선권이지 소유권이 아니다** — 태그 때문에 도구가 노는 일은 없게 한다.
 - 폴백으로 진행해도 흔적은 남는다. `claim.sh` 가 `tool=` 을 기록하므로 "이 작업을 누가 왜 가져갔는지"가 이슈에 그대로 보인다.
@@ -372,6 +376,8 @@ Claude Code 는 SessionStart 훅이 자동 실행한다(로컬 모드). **훅이
   `./gradlew test` 또는 `npm run typecheck/lint/test` 를 돌리고, `scripts/verify.d/*.sh` 추가 검사를 실행한다.
   문서·도구 설정만 바뀐 push 는 스스로 건너뛴다. 우회는 `MSA_SKIP_VERIFY=1`, 우회했다면 그 사실을 보고/이슈에 남길 것.
   - 호출자 2곳이 **같은 스크립트**를 부른다: `.githooks/pre-push`(도구 무관) / `.claude/hooks/pre-push-verify.sh`(Claude).
+    Claude 의 push 에는 둘 다 걸리므로, 같은 커밋이 깨끗한 작업트리에서 10분 안에 통과했으면 스택 테스트는 그 결과를 재사용한다
+    (`verify.d/*.sh` 는 매번 돈다, gateway#409). 강제로 다시 돌리려면 `MSA_VERIFY_FORCE=1`.
   - **CI 는 `verify.sh` 를 부르지 않는다**(2026-10-01 실측: Spring 4개 저장소 `.github/` 의 `verify.sh` 참조 0건, gateway#288). `pr-check.yml` 이 `pull_request` 에서만 `./gradlew test` 를 직접 돌린다 —
     같은 테스트지만 `verify.d/*.sh` 추가 검사와 문서 전용 스킵은 없다. 따라서 훅이 없는 경로(훅 미설치 클론, `--no-verify`/`MSA_SKIP_VERIFY=1`, 웹 편집)로 **main 에 직접 push 하면 아무 검증도 걸리지 않고 곧 배포된다.**
     CI 가 `verify.sh` 를 부르게 하는 것은 별도 결정 사항이다.
