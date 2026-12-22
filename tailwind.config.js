@@ -1,8 +1,7 @@
 /**
  * Tailwind theme extension mirroring src/styles/tokens.css exactly.
- * Consuming apps: import this as a preset —
- *   // tailwind.config.js
- *   module.exports = { presets: [require('@posselect/ui/tailwind.config.js')], content: [...] }
+ * Tailwind v4: loaded by src/styles/tailwind.css via `@config "../../tailwind.config.js";`.
+ * Consuming Next.js apps import `@posselect/ui/tokens.css` before `@import "tailwindcss";`.
  */
 module.exports = {
   content: [

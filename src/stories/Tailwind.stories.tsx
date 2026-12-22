@@ -9,6 +9,42 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+const ACCENT_SWATCHES = [
+  { step: 100, className: 'bg-accent-100' },
+  { step: 200, className: 'bg-accent-200' },
+  { step: 300, className: 'bg-accent-300' },
+  { step: 400, className: 'bg-accent-400' },
+  { step: 500, className: 'bg-accent-500' },
+  { step: 600, className: 'bg-accent-600' },
+  { step: 700, className: 'bg-accent-700' },
+  { step: 800, className: 'bg-accent-800' },
+  { step: 900, className: 'bg-accent-900' },
+] as const;
+
+const ACCENT_2_SWATCHES = [
+  { step: 100, className: 'bg-accent-2-100' },
+  { step: 200, className: 'bg-accent-2-200' },
+  { step: 300, className: 'bg-accent-2-300' },
+  { step: 400, className: 'bg-accent-2-400' },
+  { step: 500, className: 'bg-accent-2-500' },
+  { step: 600, className: 'bg-accent-2-600' },
+  { step: 700, className: 'bg-accent-2-700' },
+  { step: 800, className: 'bg-accent-2-800' },
+  { step: 900, className: 'bg-accent-2-900' },
+] as const;
+
+const HIGHLIGHT_SWATCHES = [
+  { step: 100, className: 'bg-highlight-100' },
+  { step: 200, className: 'bg-highlight-200' },
+  { step: 300, className: 'bg-highlight-300' },
+  { step: 400, className: 'bg-highlight-400' },
+  { step: 500, className: 'bg-highlight-500' },
+  { step: 600, className: 'bg-highlight-600' },
+  { step: 700, className: 'bg-highlight-700' },
+  { step: 800, className: 'bg-highlight-800' },
+  { step: 900, className: 'bg-highlight-900' },
+] as const;
+
 export const Colors: Story = {
   render: () => (
     <div style={{ padding: 28, maxWidth: 800 }}>
@@ -21,11 +57,11 @@ export const Colors: Story = {
       <section style={{ marginBottom: 28 }}>
         <h5 style={{ marginBottom: 8 }}>Accent (기본 액션)</h5>
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-          {([100, 200, 300, 400, 500, 600, 700, 800, 900] as const).map((step) => (
+          {ACCENT_SWATCHES.map(({ step, className }) => (
             <div key={step} style={{ width: 64 }}>
-              <div className={`bg-accent-${step} border border-divider`} style={{ height: 64 }} />
+              <div className={`${className} border border-divider`} style={{ height: 64 }} />
               <div style={{ fontSize: 11, marginTop: 4 }}>{step}</div>
-              <code style={{ fontSize: 10, opacity: 0.6 }}>bg-accent-{step}</code>
+              <code style={{ fontSize: 10, opacity: 0.6 }}>{className}</code>
             </div>
           ))}
         </div>
@@ -34,11 +70,11 @@ export const Colors: Story = {
       <section style={{ marginBottom: 28 }}>
         <h5 style={{ marginBottom: 8 }}>Accent 2 (보조 액션)</h5>
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-          {([100, 200, 300, 400, 500, 600, 700, 800, 900] as const).map((step) => (
+          {ACCENT_2_SWATCHES.map(({ step, className }) => (
             <div key={step} style={{ width: 64 }}>
-              <div className={`bg-accent-2-${step} border border-divider`} style={{ height: 64 }} />
+              <div className={`${className} border border-divider`} style={{ height: 64 }} />
               <div style={{ fontSize: 11, marginTop: 4 }}>{step}</div>
-              <code style={{ fontSize: 10, opacity: 0.6 }}>bg-accent-2-{step}</code>
+              <code style={{ fontSize: 10, opacity: 0.6 }}>{className}</code>
             </div>
           ))}
         </div>
@@ -47,11 +83,11 @@ export const Colors: Story = {
       <section style={{ marginBottom: 28 }}>
         <h5 style={{ marginBottom: 8 }}>Highlight (할인/혜택 등)</h5>
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-          {([100, 200, 300, 400, 500, 600, 700, 800, 900] as const).map((step) => (
+          {HIGHLIGHT_SWATCHES.map(({ step, className }) => (
             <div key={step} style={{ width: 64 }}>
-              <div className={`bg-highlight-${step} border border-divider`} style={{ height: 64 }} />
+              <div className={`${className} border border-divider`} style={{ height: 64 }} />
               <div style={{ fontSize: 11, marginTop: 4 }}>{step}</div>
-              <code style={{ fontSize: 10, opacity: 0.6 }}>bg-highlight-{step}</code>
+              <code style={{ fontSize: 10, opacity: 0.6 }}>{className}</code>
             </div>
           ))}
         </div>
