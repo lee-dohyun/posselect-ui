@@ -30,6 +30,14 @@ export { ProductCard } from './components/ProductCard';
 export type { ProductCardProps } from './components/ProductCard';
 export { CategoryTiles } from './components/CategoryTiles';
 export type { CategoryTileItem, CategoryTilesProps } from './components/CategoryTiles';
+export { AdminShell } from './components/AdminShell';
+export type { AdminNavItem, AdminNavSection, AdminShellProps } from './components/AdminShell';
+export { AdminCommandMenu } from './components/AdminCommandMenu';
+export type { AdminCommandMenuProps, AdminSearchTarget } from './components/AdminCommandMenu';
+export { AdminColumns, AdminPageHeader, AdminPanel, AdminSaveBar } from './components/AdminPage';
+export type { AdminPageHeaderProps, AdminPanelProps } from './components/AdminPage';
+export { AdminBulkBar, AdminViewTabs, AdminWorkQueue } from './components/AdminList';
+export type { AdminBulkBarProps, AdminViewTab, AdminViewTabsProps, AdminWorkItem, AdminWorkQueueProps } from './components/AdminList';
 
 
 // CSS is not re-exported from here — consuming apps import it once at the root, e.g.:

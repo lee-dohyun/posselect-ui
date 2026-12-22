@@ -13,6 +13,7 @@ module.exports = {
       colors: {
         bg: '#f2f2f3',
         surface: '#e9e9ea',
+        panel: '#ffffff',
         ink: '#1d1f20',
         divider: 'color-mix(in srgb, #1d1f20 16%, transparent)',
         // 2026-08-04: action color moved to a more saturated blue (see tokens.css note).

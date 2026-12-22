@@ -116,6 +116,8 @@ docker build -t posselect-ui . && docker run -p 8080:80 posselect-ui
   success/warning/danger는 주문·재고 상태 표시 전용. 넷 다 Industry 원본에는 없는 posselect 자체 확장.
 - 라운드 0(각짐), primary/secondary 버튼·카드·다이얼로그·이미지는 헤어라인 테두리 + 투명 배경(채움 배경
   금지). ghost 버튼만 프레임 없음.
+- **관리자 화면(`Admin*` 컴포넌트, `.admin-*` 클래스)만 흰 작업면(`--color-panel`)을 쓴다**(posselect-ui#81). 표와 입력이
+  많은 화면에서 구역을 구분하기 위한 예외이고, 쇼핑몰 카드의 투명 배경 규칙은 그대로다. 기준 화면은 스토리북 「관리자/화면」.
 - 브랜드명 표기는 항상 `Logo` 컴포넌트 사용 또는 텍스트 "PosSelect" — "POSSELECT"(전체 대문자) 금지.
 - 콘텐츠 이미지는 항상 `.duotone` 래퍼 + blueprint 프레임을 거친다. 원본 이미지를 가공 없이 그대로 쓰지 않는다.
 - 아이콘은 Lucide, `stroke-width={1.5}`, children으로 inline SVG 직접 전달(별도 Icon 컴포넌트 없음).
