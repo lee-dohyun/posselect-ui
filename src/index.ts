@@ -1,6 +1,7 @@
 export { Button } from './components/Button';
 export type { ButtonProps } from './components/Button';
-export { Field, Input, Textarea } from './components/Field';
+export { Field, Input, Textarea, Select, Checkbox } from './components/Field';
+export type { FieldProps, SelectProps, CheckboxProps } from './components/Field';
 export { Card } from './components/Card';
 export { Tag } from './components/Tag';
 export { Nav } from './components/Nav';
