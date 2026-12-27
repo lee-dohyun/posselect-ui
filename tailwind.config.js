@@ -70,8 +70,8 @@ module.exports = {
         },
       },
       fontFamily: {
-        heading: ['"Barlow Condensed"', '"Pretendard"', '-apple-system', '"Malgun Gothic"', 'system-ui', 'sans-serif'],
-        body: ['"Barlow"', '"Pretendard"', '-apple-system', '"Malgun Gothic"', 'system-ui', 'sans-serif'],
+        heading: ['"PosSelect Sans"', '"Pretendard"', '-apple-system', '"Malgun Gothic"', 'system-ui', 'sans-serif'],
+        body: ['"PosSelect Sans"', '"Pretendard"', '-apple-system', '"Malgun Gothic"', 'system-ui', 'sans-serif'],
       },
       spacing: {
         1: '3.4px',

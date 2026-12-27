@@ -3,13 +3,12 @@
  * Source of truth: claude.ai/design "Industry" project (id 3d225a40-09b0-485d-8bb0-0848ca93cd21),
  * confirmed 2026-08-04. Retune there first, then sync this file — do not edit divergently.
  *
- * Font stacks append Pretendard/Malgun Gothic after Barlow: Barlow/Barlow Condensed have no
- * Hangul glyphs, so Korean text silently falls through to the next font in the stack. Adding
- * Pretendard here keeps Korean body copy consistent with the rest of the posselect frontends
- * instead of falling all the way to the OS default. This does not change how Latin/numeric text
- * renders (still Barlow) — it only fills the gap Barlow itself leaves.
+ * 글꼴은 PosSelect Sans 한 가족을 두 용도로 쓴다(posselect-ui#90).
+ *  - 똑바른 버전(400·700·900): 일반 텍스트. --font-body / --font-heading
+ *  - 기울어진 버전(900 italic): 로고에서 나온 디자인과 브랜드 문구. .text-brand
+ * 기울어진 버전은 한글 2,350자뿐이라 정해진 문구에만 쓴다. 없는 글자(한자·가나 등)는 뒤의 글꼴로 넘어간다.
  */
-@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Barlow+Condensed:wght@400;600&display=swap');
+@import "./fonts.css";
 
 :root {
   --color-bg: #f2f2f3;
@@ -78,9 +77,9 @@
   --color-highlight-800: #6f291a;
   --color-highlight-900: #4a1b12;
 
-  --font-heading: "Barlow Condensed", "Pretendard", -apple-system, "Malgun Gothic", system-ui, sans-serif;
-  --font-heading-weight: 600;
-  --font-body: "Barlow", "Pretendard", -apple-system, "Malgun Gothic", system-ui, sans-serif;
+  --font-heading: "PosSelect Sans", "Pretendard", -apple-system, "Malgun Gothic", system-ui, sans-serif;
+  --font-heading-weight: 700;
+  --font-body: "PosSelect Sans", "Pretendard", -apple-system, "Malgun Gothic", system-ui, sans-serif;
 
   --space-1: 3.4px;
   --space-2: 6.8px;
@@ -110,6 +109,8 @@ body {
   font-family: var(--font-body);
 }
 h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); }
+/* 로고에서 나온 디자인·브랜드 문구. 사용자가 입력한 글이나 20px 미만에는 쓰지 않는다. */
+.text-brand { font-family: var(--font-body); font-weight: 900; font-style: italic; }
 
 .blueprint {
   position: relative;

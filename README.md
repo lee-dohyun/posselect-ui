@@ -33,9 +33,10 @@ mockups" 프로젝트**(id `2e00953e-5a16-41a1-be83-8a5cb3910c01`, 파일 `Posse
   로고 파비콘의 코랄 "P"에도 같은 색을 쓴다. **버튼이나 상시 내비게이션/UI 크롬에는 절대 쓰지 않는다** —
   steel accent(주요 액션)와 역할이 섞이면 안 됨. success/warning/danger와 마찬가지로 Industry 원본에는
   없는 posselect 자체 확장 토큰
-- **타이포**: 헤딩 Barlow Condensed 600 / 본문 Barlow 400. Barlow 계열은 한글 글리프가 없어
-  `tokens.css`/`tailwind.config.js` 모두 Pretendard → Malgun Gothic → system-ui 순으로 fallback을
-  추가해뒀다 — 한글은 자동으로 Pretendard로 렌더링되고 영문/숫자만 Barlow로 보인다
+- **타이포**: PosSelect Sans 한 가족을 두 용도로 쓴다(posselect-ui#90). 똑바른 버전은 일반 텍스트(본문 400, 헤딩
+  700, 배너 등 강조 900)이고, 기울어진 버전은 로고에서 나온 디자인·브랜드 문구다(`.text-brand`).
+  기울어진 버전은 한글 2,350자뿐이라 정해진 문구에만 쓴다. 파일은 `src/fonts/`에 글자 묶음별로 나뉘어 있어
+  화면에 필요한 묶음만 내려받는다. 글꼴 라이선스는 OFL 1.1(`src/fonts/OFL.txt`)
 - **블루프린트 스타일**: 라운드 0(각짐), 카드/버튼(primary·secondary)/다이얼로그/이미지에 헤어라인
   테두리 + 투명 배경. ghost 버튼만 예외로 프레임 없음. **모서리 등록마크("+" 크로스헤어)는 posselect에서
   껐음(2026-08-04)** — Industry 원본 규칙이지만 실제 화면(상품 그리드 등 밀집 레이아웃)에서 시각적
@@ -223,7 +224,7 @@ const nextConfig = {
 
 그 다음:
 1. 루트 레이아웃(`app/layout.tsx` 또는 `app/globals.css`)에서 `import '@posselect/ui/tokens.css'` 한 번
-   — Barlow/Barlow Condensed 폰트도 이 CSS의 `@import`로 자동 로드되므로 `next/font`로 별도 로드할
+   — PosSelect Sans 폰트도 이 CSS의 `@import`로 자동 로드되므로 `next/font`로 별도 로드할
    필요 없음 (기존 Geist 폰트 로딩 코드는 제거)
 2. Next.js 기본 스캐폴드의 다크모드 블록(`prefers-color-scheme: dark`)과 `--background`/`--foreground`
    변수는 제거 — Industry 디자인 시스템은 라이트 전용
