@@ -89,8 +89,8 @@ export const Typography: Story = {
     <div style={{ padding: 28 }}>
       <h3>타이포그래피</h3>
       <p className="text-muted" style={{ maxWidth: 620 }}>
-        헤딩 Barlow Condensed 600 / 본문 Barlow 400. Barlow 계열엔 한글 글리프가 없어 Pretendard → Malgun Gothic →
-        system-ui 순으로 fallback을 둔다 — 아래에서 <b>한글은 Pretendard, 영문·숫자는 Barlow</b>로 렌더링되는 걸 확인할 수 있다.
+        PosSelect Sans 한 가족을 두 용도로 쓴다. <b>똑바른 버전</b>은 일반 텍스트(본문 400, 헤딩 700, 강조 900),{' '}
+        <b>기울어진 버전</b>(<code>.text-brand</code>)은 로고에서 나온 디자인과 브랜드 문구에 쓴다.
         768px 이하에서는 h1~h4가 한 단계씩 작아진다(뷰포트를 바꿔 확인).
       </p>
       {([1, 2, 3, 4, 5, 6] as const).map((level) => {
@@ -105,9 +105,16 @@ export const Typography: Story = {
       <hr className="hr" />
       <p style={{ maxWidth: 620 }}>
         본문 텍스트입니다. Body copy mixing 한글 and Latin at 15px / line-height 1.55. 가격 표기 ₩189,000처럼 숫자가
-        섞이면 숫자만 Barlow로 보입니다.
+        섞여도 같은 글꼴로 보입니다. 드문 글자 뷁·쀏과 낱자 ㅋㅋ도 표시됩니다.
       </p>
       <p className="text-muted">흐린 보조 텍스트(.text-muted)</p>
+      <p style={{ fontWeight: 700 }}>굵은 텍스트 700 · 오늘 출발 상품 12,345원</p>
+      <p style={{ fontWeight: 900, fontSize: 24 }}>강조 텍스트 900 · 오늘의 특가 최대 30%</p>
+      <hr className="hr" />
+      <p className="text-brand" style={{ fontSize: 40, lineHeight: 1.2 }}>
+        PosSelect 당신을 위한 선택
+      </p>
+      <code style={{ fontSize: 11, opacity: 0.6 }}>.text-brand — 20px 이상, 정해진 문구에만</code>
     </div>
   ),
 };

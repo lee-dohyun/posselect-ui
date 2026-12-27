@@ -59,8 +59,8 @@ incident, and it produces no console error to notice.
   `#d1553c`) is for emphasis only — flag it appearing on buttons or chrome.
 - Corner radius is 0. Primary/secondary buttons, cards, dialogs and images use a hairline border with a
   transparent background rather than a filled one.
-- Korean text depends on Pretendard/Malgun Gothic being appended after Barlow — Barlow has no Hangul
-  glyphs. Any font-stack edit that drops the Korean fallback silently degrades every Korean string.
+- Text uses PosSelect Sans; `src/styles/fonts.css` is generated and its `ext` faces must stay first. Keep
+  Pretendard/Malgun Gothic after it: Hanja, kana, and Hangul missing from the italic fall through to them.
 
 ### 5. Propagation is not automatic — say so
 After merging, CI rebuilds and deploys **only** `storybook.posselect.com`. The five consuming repos
